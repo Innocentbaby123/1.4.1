@@ -65,22 +65,79 @@ public class EscapeRoom {
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
         "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-        "pickup", "p", "quit", "q", "replay", "help", "?" };
+        "pickup", "p", "quit", "q", "help", "?" };
 
     // set up game
     boolean play = true;
     while (play) {
       /* TODO: get all the commands working */
       /* Your code here */
-      String choice = UserInput.getValidInput(validCommands);
-      if (choice.equals("right")) {
+      String choice = UserInput.getLine().trim().toLowerCase();
+      if (choice.equals("right") || choice.equals("r")) {
+        if (game.isTrap(m, 0)) {
+          score += game.springTrap(m, 0);
+        }
         score += game.movePlayer(m, 0);
-      } else if (choice.equals("left")) {
+        score++;
+      } else if (choice.equals("left") || choice.equals("l")) {
+        if (game.isTrap(-m, 0)) {
+          score += game.springTrap(-m, 0);
+        }
         score += game.movePlayer(-m, 0);
-      } else if (choice.equals("down")) {
+        score++;
+      } else if (choice.equals("down") || choice.equals("d")) {
+        if (game.isTrap(0, m)) {
+          score += game.springTrap(0, m);
+        }
         score += game.movePlayer(0, m);
-      } else if (choice.equals("up")) {
+        score++;
+      } else if (choice.equals("up") || choice.equals("u")) {
+        if (game.isTrap(0, -m)) {
+          score += game.springTrap(0, -m);
+        }
         score += game.movePlayer(0, -m);
+        score++;
+
+      } else if (choice.equals("jump") || choice.equals("jr")) {
+        if (game.isTrap(2 * m, 0)) {
+          score += game.springTrap(2 * m, 0);
+        }
+        score += game.movePlayer(2 * m, 0);
+        score++;
+      } else if (choice.equals("jumpleft") || choice.equals("jl")) {
+        if (game.isTrap(-2 * m, 0)) {
+          score += game.springTrap(-2 * m, 0);
+        }
+        score += game.movePlayer(-2 * m, 0);
+        score++;
+      } else if (choice.equals("jumpup") || choice.equals("ju")) {
+        if (game.isTrap(0, -2 * m)) {
+          score += game.springTrap(0, -2 * m);
+        }
+        score += game.movePlayer(0, -2 * m);
+        score++;
+      } else if (choice.equals("jumpdown") || choice.equals("jd")) {
+        if (game.isTrap(0, 2 * m)) {
+          score += game.springTrap(0, 2 * m);
+        }
+        score += game.movePlayer(0, 2 * m);
+        score++;
+        // Rohan wrote pickup prize condiitonal
+      } else if (choice.equals("pickup") || choice.equals("p")) {
+        score += game.pickupPrize();
+        // Rohan wrote help conditional
+      } else if (choice.equals("help") || choice.equals("?")) {
+        System.out.println("Commands: right (r), left (l), up (u), down (d),");
+        System.out.println("jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd),");
+        System.out.println("pickup (p), help (?), quit (q)");
+        // Rohan wrote quit conditional
+      } else if (choice.equals("quit") || choice.equals("q")) {
+        play = false;
+      }
+      // Rohan wrote minus point on wrong line condiitonal
+      else {
+        System.out.println("Invalid command. Type help for a list of commands. (-1)");
+        score--;
       }
 
     }
