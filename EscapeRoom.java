@@ -73,7 +73,7 @@ public class EscapeRoom {
       /* TODO: get all the commands working */
       /* Your code here */
       String choice = UserInput.getLine().trim().toLowerCase();
-      SSystem.out.println("Score: " + score);
+      System.out.println("Score: " + score);
       if (choice.equals("right") || choice.equals("r")) {
         if (game.isTrap(m, 0)) {
           score += game.springTrap(m, 0);
