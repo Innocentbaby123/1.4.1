@@ -73,6 +73,7 @@ public class EscapeRoom {
       /* TODO: get all the commands working */
       /* Your code here */
       String choice = UserInput.getLine().trim().toLowerCase();
+      SSystem.out.println("Score: " + score);
       if (choice.equals("right") || choice.equals("r")) {
         if (game.isTrap(m, 0)) {
           score += game.springTrap(m, 0);
@@ -125,19 +126,22 @@ public class EscapeRoom {
         // Rohan wrote pickup prize condiitonal
       } else if (choice.equals("pickup") || choice.equals("p")) {
         score += game.pickupPrize();
+        System.out.println("Score: " + score);
         // Rohan wrote help conditional
       } else if (choice.equals("help") || choice.equals("?")) {
         System.out.println("Commands: right (r), left (l), up (u), down (d),");
         System.out.println("jump (jr), jumpleft (jl), jumpup (ju), jumpdown (jd),");
         System.out.println("pickup (p), help (?), quit (q)");
+        System.out.println("Your current score: " + score);
         // Rohan wrote quit conditional
       } else if (choice.equals("quit") || choice.equals("q")) {
         play = false;
       }
       // Rohan wrote minus point on wrong line condiitonal
       else {
-        System.out.println("Invalid command. Type help for a list of commands. (-1)");
+        System.out.println("Invalid command. Type help for a list of commands. (- 1 point)");
         score--;
+        System.out.println("Score: " + score);
       }
 
     }
