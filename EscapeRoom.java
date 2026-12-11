@@ -60,7 +60,7 @@ public class EscapeRoom {
     int px = 0;
     int py = 0;
 
-    int score = 0;
+    int score = 1;
 
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
@@ -140,7 +140,7 @@ public class EscapeRoom {
       // Rohan wrote minus point on wrong line condiitonal
       else {
         System.out.println("Invalid command. Type help for a list of commands. (- 1 point)");
-        score--;
+        score -= 2;
         System.out.println("Score: " + score);
       }
 
