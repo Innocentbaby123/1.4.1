@@ -75,52 +75,28 @@ public class EscapeRoom {
       String choice = UserInput.getLine().trim().toLowerCase();
       System.out.println("Score: " + score);
       if (choice.equals("right") || choice.equals("r")) {
-        if (game.isTrap(m, 0)) {
-          score += game.springTrap(m, 0);
-        }
         score += game.movePlayer(m, 0);
         score++;
       } else if (choice.equals("left") || choice.equals("l")) {
-        if (game.isTrap(-m, 0)) {
-          score += game.springTrap(-m, 0);
-        }
         score += game.movePlayer(-m, 0);
         score++;
       } else if (choice.equals("down") || choice.equals("d")) {
-        if (game.isTrap(0, m)) {
-          score += game.springTrap(0, m);
-        }
         score += game.movePlayer(0, m);
         score++;
       } else if (choice.equals("up") || choice.equals("u")) {
-        if (game.isTrap(0, -m)) {
-          score += game.springTrap(0, -m);
-        }
         score += game.movePlayer(0, -m);
         score++;
 
       } else if (choice.equals("jump") || choice.equals("jr")) {
-        if (game.isTrap(2 * m, 0)) {
-          score += game.springTrap(2 * m, 0);
-        }
         score += game.movePlayer(2 * m, 0);
         score++;
       } else if (choice.equals("jumpleft") || choice.equals("jl")) {
-        if (game.isTrap(-2 * m, 0)) {
-          score += game.springTrap(-2 * m, 0);
-        }
         score += game.movePlayer(-2 * m, 0);
         score++;
       } else if (choice.equals("jumpup") || choice.equals("ju")) {
-        if (game.isTrap(0, -2 * m)) {
-          score += game.springTrap(0, -2 * m);
-        }
         score += game.movePlayer(0, -2 * m);
         score++;
       } else if (choice.equals("jumpdown") || choice.equals("jd")) {
-        if (game.isTrap(0, 2 * m)) {
-          score += game.springTrap(0, 2 * m);
-        }
         score += game.movePlayer(0, 2 * m);
         score++;
         // Rohan wrote pickup prize condiitonal
